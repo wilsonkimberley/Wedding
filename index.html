@@ -167,34 +167,129 @@
       </div>
     </section>
 
-    <section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
-      <div class="rsvp-inner section-shell">
-        <div class="section-kicker">Let us know</div>
-        <h2 id="rsvp-title">Will you join us?</h2>
-        <p>We’d love to hear from you by <strong>31 January 2027</strong>.</p>
-        <p class="rsvp-copy">Please submit one RSVP per household or travelling group, including the details of everyone attending. One person can complete the form on behalf of the group.</p>
-        <form class="rsvp-form" id="rsvp-form" novalidate>
-          <div class="form-grid">
-            <label class="form-field form-field-wide">Will you be joining us in Italy?
-              <select name="attendance" id="attendance" required><option value="">Please choose</option><option value="yes">Yes, we'll be joining you!</option><option value="no">Sorry, we can't make it.</option></select>
-            </label>
-            <label class="form-field">Main contact full name<input name="contactName" autocomplete="name" required></label>
-            <label class="form-field">Email address<input name="email" type="email" autocomplete="email" required></label>
-            <label class="form-field form-field-wide attending-only" hidden>Full names of all adults<input name="adults" placeholder="Include the main contact"></label>
-            <label class="form-field form-field-wide attending-only" hidden>Full names of all children<input name="children" placeholder="Leave blank if none"></label>
-            <label class="form-field attending-only" hidden>Arrival date<input name="arrival" type="date" min="2027-04-17" max="2027-04-24"></label>
-            <label class="form-field attending-only" hidden>Departure date<input name="departure" type="date" min="2027-04-17" max="2027-04-24"></label>
-            <label class="form-field attending-only" hidden>Are you hiring a car?<select name="car"><option value="">Please choose</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
-            <label class="form-field attending-only" id="transfer-field" hidden>Will you need a transfer?<select name="transfer"><option value="">Please choose</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
-            <label class="form-field form-field-wide attending-only" hidden>Dietary requirements and allergies<textarea name="dietary" rows="3" placeholder="Please include details for everyone in your group, or write none"></textarea></label>
-            <label class="form-field form-field-wide attending-only" hidden>Additional requirements<textarea name="other" rows="3" placeholder="Cots, highchairs, accessibility needs or babysitting interest"></textarea></label>
-          </div>
-          <p class="form-help attending-only" id="stay-night-count" hidden>Minimum stay is two nights. Select your dates to see your number of nights.</p>
-          <button class="button button-primary" type="submit" id="submit-rsvp">Submit RSVP</button>
-        </form>
-        <div class="rsvp-status" id="rsvp-status" role="status" aria-live="polite" hidden></div>
+   
+<section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="rsvp-inner section-shell">
+    <div class="section-kicker">Let us know</div>
+    <h2 id="rsvp-title">Will you join us?</h2>
+    <p>We'd love to hear from you by <strong>31 January 2027</strong>.</p>
+
+    <p class="rsvp-copy">
+      We can't wait to celebrate with you in Italy!
+      Please submit one RSVP per household or travelling group,
+      including everyone attending. One person can complete the form
+      on behalf of the group.
+    </p>
+
+    <form class="rsvp-form" id="rsvp-form">
+      <div class="form-grid">
+
+        <label class="form-field">
+          Main contact name
+          <input name="contactName" type="text" required>
+        </label>
+
+        <label class="form-field">
+          Email address
+          <input name="email" type="email" required>
+        </label>
+
+        <label class="form-field form-field-wide">
+          Will you be joining us in Italy?
+          <select name="attendance" id="attendance" required>
+            <option value="">Please choose</option>
+            <option value="yes">Yes, we'll be joining you!</option>
+            <option value="no">Sorry, we can't make it.</option>
+          </select>
+        </label>
+
+        <div class="attending-only form-field-wide" hidden>
+          <label class="form-field">
+            Full names of all adults attending
+            <textarea name="adults" rows="3" placeholder="Please list each adult's full name"></textarea>
+          </label>
+        </div>
+
+        <div class="attending-only form-field-wide" hidden>
+          <label class="form-field">
+            Full names of all children attending
+            <textarea name="children" rows="2" placeholder="Please list each child's full name"></textarea>
+          </label>
+        </div>
+
+        <div class="attending-only" hidden>
+          <label class="form-field">
+            Arrival date
+            <input name="arrival" type="date" min="2027-04-17" max="2027-04-22">
+          </label>
+        </div>
+
+        <div class="attending-only" hidden>
+          <label class="form-field">
+            Departure date
+            <input name="departure" type="date" min="2027-04-19" max="2027-04-24">
+          </label>
+        </div>
+
+        <div class="attending-only form-field-wide" hidden>
+          <p id="stay-night-count" class="small-note">
+            Minimum stay is two nights. Select your dates to see your number of nights.
+          </p>
+        </div>
+
+        <div class="attending-only form-field-wide" hidden>
+          <label class="form-field">
+            Are you hiring a car?
+            <select name="car">
+              <option value="">Please choose</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="attending-only form-field-wide" id="transfer-field" hidden>
+          <label class="form-field">
+            Will you need a transfer to and from the villa?
+            <select name="transfer" disabled>
+              <option value="">Please choose</option>
+              <option value="Yes">Yes, we'll need a transfer</option>
+              <option value="No">No, we'll arrange our own transport</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="attending-only form-field-wide" hidden>
+          <label class="form-field">
+            Dietary requirements and allergies
+            <textarea name="dietary" rows="3" placeholder="Please include details for everyone in your group, or write none."></textarea>
+          </label>
+        </div>
+
+        <div class="attending-only form-field-wide" hidden>
+          <label class="form-field">
+            Additional requirements
+            <textarea name="other" rows="3" placeholder="Cots, highchairs, accessibility requirements, babysitting interest or anything else we should know."></textarea>
+          </label>
+        </div>
+
       </div>
-    </section>
+
+      <button class="button button-primary" id="submit-rsvp" type="submit">
+        Submit RSVP
+      </button>
+
+      <p class="form-note" id="rsvp-status" role="status" aria-live="polite" hidden></p>
+    </form>
+
+    <p class="form-note">
+      Accommodation is €90 per adult per night. Children stay free.
+      Payment details will be sent privately after your RSVP.
+      Accommodation contributions are due by 31 March 2027.
+    </p>
+  </div>
+</section>
+
   </main>
 
   <footer class="site-footer">
