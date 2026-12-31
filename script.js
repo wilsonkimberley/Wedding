@@ -34,6 +34,7 @@ function updateConditionalFields() {
 
   document.querySelectorAll('.attending-only').forEach((field) => {
     field.hidden = !attending;
+
     field.querySelectorAll('input, select, textarea').forEach((control) => {
       control.disabled = !attending;
       control.required = attending &&
@@ -54,6 +55,7 @@ function updateConditionalFields() {
 function nightsBetween(arrival, departure) {
   const a = new Date(`${arrival}T00:00:00Z`);
   const d = new Date(`${departure}T00:00:00Z`);
+
   return Math.round((d - a) / 86400000);
 }
 
@@ -82,6 +84,7 @@ updateConditionalFields();
 
 form?.addEventListener('submit', (event) => {
   event.preventDefault();
+
   statusBox.hidden = true;
 
   if (!form.reportValidity()) return;
@@ -105,16 +108,13 @@ form?.addEventListener('submit', (event) => {
     }
   }
 
-  const adults = attending ? String(data.get('adults') || '').trim() : '';
-  const children = attending ? String(data.get('children') || '').trim() : '';
-
   const payload = {
     reference: '',
     attendance: attending ? 'yes' : 'no',
     contactName: String(data.get('contactName') || '').trim(),
     email: String(data.get('email') || '').trim(),
-    adults,
-    children,
+    adults: attending ? String(data.get('adults') || '').trim() : '',
+    children: attending ? String(data.get('children') || '').trim() : '',
     arrival: attending ? String(data.get('arrival') || '') : '',
     departure: attending ? String(data.get('departure') || '') : '',
     car: attending ? String(data.get('car') || '') : '',
@@ -139,34 +139,18 @@ form?.addEventListener('submit', (event) => {
   submission.appendChild(hidden);
   document.body.appendChild(submission);
 
+  // Show the thank-you message immediately.
   submitButton.disabled = true;
-  submitButton.textContent = 'Submitting…';
-  statusBox.textContent = 'Sending your RSVP…';
+  submitButton.textContent = 'RSVP submitted';
+
+  statusBox.innerHTML =
+    '<strong>Thank you! ❤️</strong><br><br>' +
+    "Your RSVP has been submitted. We're so excited to celebrate with you in Italy!<br><br>" +
+    'A confirmation email is on its way.';
+
   statusBox.hidden = false;
 
-  const receiveRsvp = (messageEvent) => {
-    if (
-      !['https://script.google.com', 'https://script.googleusercontent.com']
-        .includes(messageEvent.origin)
-    ) return;
-
-    if (
-      !messageEvent.data ||
-      typeof messageEvent.data !== 'object' ||
-      !('success' in messageEvent.data)
-    ) return;
-
-    window.removeEventListener('message', receiveRsvp);
-    submitButton.disabled = false;
-    submitButton.textContent = 'Submit RSVP';
-
-    statusBox.textContent = messageEvent.data.success
-      ? "Thank you! We've received your RSVP. A confirmation email is on its way."
-      : (messageEvent.data.message ||
-        "Sorry, we couldn't submit your RSVP. Please try again.");
-  };
-
-  window.addEventListener('message', receiveRsvp);
+  // Send the RSVP to Google Sheets in the background.
   submission.submit();
   submission.remove();
 });
